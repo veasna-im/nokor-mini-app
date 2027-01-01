@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Counter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<!-- Shown by CSS after a few seconds if the script never ran, for example on a very old phone. -->
+<p id="too-old">This app couldn't start. Please update your phone's system web view or your browser.<br>
+<span lang="km">កម្មវិធីនេះមិនអាចដំណើរការបានទេ។ សូមធ្វើបច្ចុប្បន្នភាពកម្មវិធីរុករករបស់អ្នក។</span></p>
+
+<div id="message" hidden>
+  <p id="message-text" role="status"></p>
+  <button id="retry" type="button">Try again · ព្យាយាមម្តងទៀត</button>
+</div>
+
+<main id="app" hidden>
+  <p id="hello"></p>
+  <p id="count">0</p>
+  <button id="add" class="main" type="button"></button>
+  <p id="saved" role="status"></p>
+
+  <footer>
+    <button id="lang" type="button"></button>
+    <button id="ask-delete" type="button"></button>
+    <a id="privacy" href="/privacy.html"></a>
+  </footer>
+
+  <!-- alert() and confirm() do nothing in the mini app window, so the question is part of the page. -->
+  <div id="confirm" hidden>
+    <p id="confirm-text"></p>
+    <button id="cancel" type="button"></button>
+    <button id="delete" class="danger" type="button"></button>
+  </div>
+</main>
+</body>
+</html>

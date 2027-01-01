@@ -1,0 +1,14 @@
+{
+  "name": "nokor-mini-app-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small Nokor IM mini app and its bot, with no dependencies",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node src/main.js",
+    "preview": "node tools/preview.js",
+    "check-site": "node tools/check-site.js",
+    "test": "node --test test/*.test.js"
+  }
+}

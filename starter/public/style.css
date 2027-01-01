@@ -1,0 +1,26 @@
+/* Written for old web views too (about Chrome 80): no flex gap, inset, dvh, :is() or nesting. */
+:root { --bg: #ffffff; --text: #1b1f27; --soft: #5b6372; --line: #d5d9e0; --main: #1f5fd0; --on-main: #ffffff; --danger: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171d; --text: #eceff4; --soft: #a3abba; --line: #363c48; --main: #8ab4ff; --on-main: #10203c; --danger: #ff9a92; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+/* The window behind the page is white, so the page always sets its own background. */
+body { background: var(--bg); color: var(--text); font: 17px/1.7 system-ui, "Noto Sans Khmer", "Khmer OS", sans-serif; }
+#app, #message, article { max-width: 480px; margin: 0 auto; padding: 20px; }
+#app, #message { text-align: center; }
+#hello { margin: 0; overflow-wrap: break-word; }
+#count { font-size: 72px; line-height: 1.2; margin: 12px 0; font-variant-numeric: tabular-nums; }
+#saved { min-height: 1.7em; margin: 8px 0; color: var(--soft); }
+button, footer a { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 4px; min-height: 44px; display: inline-block; cursor: pointer; text-decoration: none; }
+button.main { background: var(--main); border-color: var(--main); color: var(--on-main); width: 100%; margin: 0; }
+button.danger { color: var(--danger); border-color: var(--danger); }
+button:disabled { opacity: .6; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+a { color: var(--main); }
+footer { margin-top: 20px; }
+#confirm { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+#too-old { visibility: hidden; position: absolute; left: 0; right: 0; padding: 24px; text-align: center; animation: too-old 0s 6s forwards; }
+.started #too-old { display: none; }
+@keyframes too-old { to { visibility: visible; } }
